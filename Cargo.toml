@@ -8,6 +8,8 @@ edition = "2021"
 
 [dependencies]
 dioxus = { version = "0.7.10", features = ["router"] }
+dioxus-sdk-time = "0.7.0"
+directories = "6.0.0"
 rodio = "0.23.0"
 
 [features]
