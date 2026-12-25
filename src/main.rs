@@ -2,30 +2,34 @@ mod components;
 mod core;
 mod pages;
 
-use std::fs::File;
-
 use dioxus::{
-  desktop::{Config, WindowBuilder},
+  desktop::{
+    tao::{
+      event::{ElementState, Event},
+      keyboard::Key::Character,
+    },
+    use_wry_event_handler, Config, WindowBuilder, WindowEvent,
+  },
   prelude::*,
 };
-use rodio::Decoder;
 
+use crate::pages::{Home, Lyrics};
 use crate::{
   components::layout::{Controls, Navbar},
-  core::player::load_sample,
+  core::player::{load_sample, toggle_play},
 };
-use crate::{core::player::PLAYER, pages::Home};
 
 #[derive(Debug, Clone, Routable, PartialEq)]
 #[rustfmt::skip]
 enum Route {
-    #[layout(Navbar)]
+    #[layout(Layout)]
     #[route("/")]
-    Home {}
+    Home {},
+    #[route("/lyrics")]
+    Lyrics {}
 }
 
 const FAVICON: Asset = asset!("/assets/favicon.ico");
-const MAIN_CSS: Asset = asset!("/assets/main.css");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 
 fn setup() {
@@ -48,13 +52,36 @@ fn main() {
 
 #[component]
 fn App() -> Element {
-  rsx! {
-      document::Link { rel: "icon", href: FAVICON }
-      document::Link { rel: "stylesheet", href: MAIN_CSS } document::Link { rel: "stylesheet", href: TAILWIND_CSS }
-      Router::<Route> {}
-      div {
-        class: "flex-1",
+  use_wry_event_handler(move |event, _| {
+    if let Event::WindowEvent {
+      event: WindowEvent::KeyboardInput {
+        event: key_event, ..
+      },
+      ..
+    } = event
+    {
+      if key_event.logical_key == Character(" ") && key_event.state == ElementState::Released {
+        toggle_play();
       }
-      Controls {}
+    }
+  });
+
+  rsx! {
+    document::Link { rel: "icon", href: FAVICON }
+    document::Link { rel: "stylesheet", href: TAILWIND_CSS }
+    Router::<Route> {}
+  }
+}
+
+#[component]
+fn Layout() -> Element {
+  rsx! {
+    Navbar {  }
+    Outlet::<Route> {}
+    div {
+
+      class: "flex-1",
+    }
+    Controls {}
   }
 }

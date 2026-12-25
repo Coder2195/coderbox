@@ -1,1 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
+
+@layer base {
+	body {
+		background-color: black;
+		color: #ffffff;
+	}
+
+	:root {
+		font-size: 18px;
+	}
+
+	* {
+		@apply border-white stroke-[1.5] stroke-white;
+		font-family: "Inter Tight", sans-serif;
+	}
+
+	#main {
+		display: flex;
+		flex-direction: column;
+		height: 100dvh;
+		width: 100dvw;
+		overflow: auto;
+	}
+
+	/* Navbar */
+	#navbar {
+		display: flex;
+		flex-direction: row;
+	}
+
+	button,
+	.button {
+		@apply border rounded-lg p-2;
+	}
+
+	input[type="range"] {
+		@apply appearance-none focus:outline-none;
+	}
+	input[type="range"]::-webkit-slider-runnable-track {
+		height: 0.5rem;
+		@apply w-full cursor-pointer bg-black rounded-full border h-2 transition-all duration-300;
+	}
+	input[type="range"]::-webkit-slider-thumb {
+		@apply appearance-none h-6 aspect-square rounded-full bg-black border-2 cursor-pointer -mt-2;
+	}
+}

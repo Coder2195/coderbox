@@ -11,6 +11,10 @@ dioxus = { version = "0.7.10", features = ["router"] }
 dioxus-sdk-time = "0.7.0"
 directories = "6.0.0"
 rodio = "0.23.0"
+icons = { version = "0.19.0", features = ["dioxus"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+subtitler = "2.15.0"
 
 [features]
 default = ["desktop"]

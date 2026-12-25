@@ -20,6 +20,14 @@ pub fn play() {
   *PAUSED.write() = PLAYER.is_paused();
 }
 
+pub fn toggle_play() {
+  if PLAYER.is_paused() {
+    play();
+  } else {
+    pause();
+  }
+}
+
 pub static POSITION: GlobalSignal<Duration> = GlobalSignal::new(|| PLAYER.get_pos());
 pub static CAN_SEEK: GlobalSignal<bool> = GlobalSignal::new(|| true);
 

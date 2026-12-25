@@ -1,10 +1,16 @@
 use std::time::Duration;
 
 use dioxus::prelude::*;
+use dioxus_router::components::Link;
 use dioxus_sdk_time::use_interval;
 use std::str::FromStr;
 
-use crate::core::player::{pause, play, poll_position, seek, CAN_SEEK, PAUSED, POSITION};
+use crate::{
+  core::player::{poll_position, seek, toggle_play, CAN_SEEK, PAUSED, POSITION},
+  Route,
+};
+
+use icons::{MicVocal, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward};
 
 #[component]
 pub fn Controls() -> Element {
@@ -14,7 +20,7 @@ pub fn Controls() -> Element {
   let length = 3 * 60 + 48;
 
   use_interval(Duration::from_secs_f64(0.25), move |_| {
-    if !*should_poll.read() {
+    if !*should_poll.read() || paused {
       return;
     }
     poll_position();
@@ -22,7 +28,7 @@ pub fn Controls() -> Element {
 
   rsx! {
     div {
-      class: "h-24 flex gap-4 w-[calc(100%-1rem)] mx-auto",
+      class: "h-24 flex gap-4 w-[calc(100%-2rem)] mx-auto my-4 border p-2 rounded-xl",
       div {
         class: "w-1/4",
 
@@ -38,7 +44,7 @@ pub fn Controls() -> Element {
 
         input {
           r#type: "range",
-          class: "w-11/12 h-10",
+          class: "w-full h-10",
           min: 0,
           step: 0.25,
           max: length,
@@ -60,24 +66,51 @@ pub fn Controls() -> Element {
         }
 
         div {
-          class: "flex justify-center",
+          class: "flex justify-center gap-2",
+
           button {
-            onclick: move |_| {
-              if paused {
-                play();
-              } else {
-                pause();
-              }
+            class: "aspect-square h-10",
+            Shuffle {}
+          }
+          button {
+            class: "aspect-square h-10",
+            SkipBack {}
+          }
+          button {
+            class: "aspect-square h-10",
+            onclick: |_| {
+              toggle_play();
             },
             {
-              if paused { "Resume" } else { "Pause" }
+              if paused {
+                rsx! {
+                  Play {  }
+                }
+              } else {
+                rsx! {
+                  Pause {  }
+                }
+              }
             }
+          }
+          button {
+            class: "aspect-square h-10",
+            SkipForward {}
+          }
+          button {
+            class: "aspect-square h-10",
+            Repeat {}
           }
         }
       }
 
       div {
-        class: "w-1/4"
+        class: "w-1/4 flex justify-center items-center",
+        Link {
+          to: Route::Lyrics {},
+          class: "button aspect-square h-10",
+          MicVocal {  }
+        }
       }
     }
   }
