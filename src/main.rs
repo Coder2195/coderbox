@@ -77,10 +77,11 @@ fn App() -> Element {
 fn Layout() -> Element {
   rsx! {
     Navbar {  }
-    Outlet::<Route> {}
+
     div {
 
-      class: "flex-1",
+      class: "flex-1 p-2 overflow-auto",
+      Outlet::<Route> {}
     }
     Controls {}
   }
