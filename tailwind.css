@@ -47,13 +47,13 @@
 	}
 
 	input[type="range"] {
-		@apply appearance-none focus:outline-none;
+		@apply appearance-none focus:outline-none overflow-visible;
 	}
 	input[type="range"]::-webkit-slider-runnable-track {
-		height: 0.5rem;
-		@apply w-full cursor-pointer bg-black rounded-full border h-2 transition-all duration-300;
+		@apply cursor-pointer bg-black rounded-full border h-1.5 transition-all duration-300 p-0;
 	}
 	input[type="range"]::-webkit-slider-thumb {
-		@apply appearance-none h-6 aspect-square rounded-full bg-black border-2 cursor-pointer -mt-2;
+		box-sizing: content-box;
+		@apply appearance-none h-3 w-3 rounded-full bg-black border-2 cursor-pointer -mt-1.5;
 	}
 }

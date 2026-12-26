@@ -36,7 +36,7 @@ pub fn poll_position() {
 }
 
 pub fn load_sample() {
-  let file = File::open("/home/coder2195/music/billiejean.mp3").unwrap();
+  let file = File::open("/home/coder2195/music/fireflies.mp3").unwrap();
   let source = Decoder::try_from(file).unwrap();
 
   PLAYER.append(source);

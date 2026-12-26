@@ -15,14 +15,88 @@ use crate::{
 
 use icons::{MicVocal, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward};
 
+#[derive(Clone, PartialEq, Props)]
+struct SliderProps {
+  dragging_position: Signal<Option<f64>>,
+  position_seconds: f64,
+  length: f64,
+}
+
+#[component]
+fn Slider(
+  SliderProps {
+    mut dragging_position,
+    position_seconds,
+    length,
+  }: SliderProps,
+) -> Element {
+  let can_seek = *CAN_SEEK.read();
+
+  rsx! {
+    input {
+      r#type: "range",
+      class: "w-full pt-2",
+      min: 0,
+      step: 0.25,
+      max: length,
+      disabled: !can_seek,
+      value: position_seconds,
+
+      oninput: move |e| {
+        if let Ok(position) = f64::from_str(e.value().as_str()) {
+          *dragging_position.write() = Some(position);
+        }
+      },
+
+      onchange: move |e| {
+        if let Ok(position) = f64::from_str(e.value().as_str()).map(Duration::from_secs_f64) {
+
+          seek(position);
+
+          *dragging_position.write() = None;
+        }
+      }
+    }
+  }
+}
+
+#[derive(Clone, PartialEq, Props)]
+struct TimeRangeProps {
+  dragging_position: Signal<Option<f64>>,
+  position_seconds: f64,
+  length: f64,
+}
+
+#[component]
+pub fn TimeRange(
+  TimeRangeProps {
+    dragging_position,
+    position_seconds,
+    length,
+  }: TimeRangeProps,
+) -> Element {
+  let resolved_position = dragging_position.read().unwrap_or(position_seconds);
+
+  rsx! {
+    div {
+      class: "flex items-stretch justify-between text-sm w-full -mb-6 -mt-4",
+      span {
+        {duration_seconds_fmt(resolved_position)}
+      }
+
+      span {
+        {duration_seconds_fmt(length)}
+      }
+    }
+  }
+}
+
 #[component]
 pub fn Controls() -> Element {
   let paused = *PAUSED.read();
-  let mut dragging_position: Signal<Option<f64>> = use_signal(|| None);
-  let can_seek = *CAN_SEEK.read();
-  let length = 3 * 60 + 48;
+  let dragging_position: Signal<Option<f64>> = use_signal(|| None);
   let position_seconds = POSITION.read().as_secs_f64();
-  let resolved_position = dragging_position.read().unwrap_or(position_seconds);
+  let length = (3 * 60 + 48) as f64;
 
   use_interval(Duration::from_secs_f64(0.25), move |_| {
     if dragging_position.read().is_some() || paused {
@@ -46,43 +120,8 @@ pub fn Controls() -> Element {
       }
       div {
         class: "flex-1 flex flex-col h-full justify-between",
-
-        input {
-          r#type: "range",
-          class: "w-full pt-2",
-          min: 0,
-          step: 0.25,
-          max: length,
-          disabled: !can_seek,
-          value: resolved_position,
-
-          oninput: move |e| {
-            if let Ok(position) = f64::from_str(e.value().as_str()) {
-              *dragging_position.write() = Some(position);
-            }
-          },
-
-          onchange: move |e| {
-            if let Ok(position) = f64::from_str(e.value().as_str()).map(Duration::from_secs_f64) {
-
-              seek(position);
-
-              *dragging_position.write() = None;
-            }
-          }
-        }
-
-        div {
-          class: "flex items-stretch justify-between text-sm w-full -mb-6 -mt-2",
-          span {
-            {duration_seconds_fmt(resolved_position)}
-          }
-
-          span {
-            "Song len"
-          }
-        }
-
+        Slider { dragging_position, position_seconds, length }
+        TimeRange { dragging_position, position_seconds, length }
         div {
           class: "flex justify-center gap-2",
 
