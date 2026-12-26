@@ -28,7 +28,11 @@ fn LyricLine(
   let should_bold = start_pos <= current_pos && current_pos < end_pos;
   let should_gray = end_pos < current_pos;
   let bold_class = if should_bold { "font-bold" } else { "" };
-  let gray_class = if should_gray { "text-gray-500" } else { "" };
+  let gray_class = if should_gray {
+    "text-gray-500"
+  } else {
+    "lyric-line-not-visited"
+  };
 
   use_effect(move || {
     let _ = *POSITION.read();
@@ -74,6 +78,11 @@ fn SyncButton(SyncButtonProps { mut should_scroll }: SyncButtonProps) -> Element
         class: "fixed top-8 left-1/2 -translate-1/2 z-50 bg-black",
         onclick: move |_| {
           should_scroll.set(true);
+          document::eval(r#"document.querySelector(".lyric-line-not-visited")?.scrollIntoView({
+            behavior: 'smooth',
+            inline: 'center',
+            block: 'center'
+          });"#);
         },
         "Sync"
       }
