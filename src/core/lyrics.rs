@@ -122,7 +122,7 @@ impl LyricLine {
 }
 
 pub static LYRICS: GlobalSignal<Option<Lyricsfile>> =
-  GlobalSignal::new(|| parse(sample_lyrics::FIREFLIES).ok());
+  GlobalSignal::new(|| parse(sample_lyrics::HURRICANE).ok());
 
 fn parse(content: &str) -> Result<Lyricsfile, serde_saphyr::Error> {
   serde_saphyr::from_str(content).map(|mut f: Lyricsfile| {

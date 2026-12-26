@@ -5,11 +5,12 @@ mod testing;
 
 use dioxus::{
   desktop::{
+    Config, WindowBuilder, WindowEvent,
     tao::{
       event::{ElementState, Event},
       keyboard::Key::Character,
     },
-    use_wry_event_handler, Config, WindowBuilder, WindowEvent,
+    use_wry_event_handler,
   },
   prelude::*,
 };
@@ -81,7 +82,7 @@ fn Layout() -> Element {
 
     div {
 
-      class: "flex-1 p-2 overflow-auto",
+      class: "flex-1 overflow-hidden min-h-0",
       Outlet::<Route> {}
     }
     Controls {}

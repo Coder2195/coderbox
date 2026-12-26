@@ -6,11 +6,11 @@ use dioxus_sdk_time::use_interval;
 use std::str::FromStr;
 
 use crate::{
+  Route,
   core::{
     format::duration_seconds_fmt,
-    player::{poll_position, seek, toggle_play, CAN_SEEK, PAUSED, POSITION},
+    player::{CAN_SEEK, PAUSED, POSITION, poll_position, seek, toggle_play},
   },
-  Route,
 };
 
 use icons::{MicVocal, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward};
@@ -30,7 +30,7 @@ fn Slider(
     length,
   }: SliderProps,
 ) -> Element {
-  let can_seek = *CAN_SEEK.read();
+  let can_seek = CAN_SEEK();
 
   rsx! {
     input {
@@ -75,7 +75,7 @@ pub fn TimeRange(
     length,
   }: TimeRangeProps,
 ) -> Element {
-  let resolved_position = dragging_position.read().unwrap_or(position_seconds);
+  let resolved_position = dragging_position().unwrap_or(position_seconds);
 
   rsx! {
     div {
@@ -93,13 +93,13 @@ pub fn TimeRange(
 
 #[component]
 pub fn Controls() -> Element {
-  let paused = *PAUSED.read();
+  let paused = PAUSED();
   let dragging_position: Signal<Option<f64>> = use_signal(|| None);
-  let position_seconds = POSITION.read().as_secs_f64();
+  let position_seconds = POSITION().as_secs_f64();
   let length = (3 * 60 + 48) as f64;
 
   use_interval(Duration::from_secs_f64(0.25), move |_| {
-    if dragging_position.read().is_some() || paused {
+    if dragging_position().is_some() || paused {
       return;
     }
     poll_position();

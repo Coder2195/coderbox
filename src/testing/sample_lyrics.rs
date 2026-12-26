@@ -1595,3 +1595,553 @@ plain: |-
   It's hard to say that I'd rather stay awake when I'm asleep
   Because my dreams are bursting at the seams
 "#;
+
+pub const HURRICANE: &str = r#"version: '1.0'
+metadata:
+  title: Flower in a Hurricane
+  artist: Justice feat. Tame Impala, SZA & King Gizzard & the Lizard Wizard
+  album: Flower in a Hurricane
+  duration_ms: 224877
+  language: en
+  instrumental: false
+lines:
+- text: Only love never hesitates
+  start_ms: 65020
+  end_ms: 67870
+  words:
+  - text: 'Only '
+    start_ms: 65020
+  - text: 'love '
+    start_ms: 65710
+  - text: 'never '
+    start_ms: 66020
+  - text: hesitates
+    start_ms: 66490
+- text: Only trust has a price to pay
+  start_ms: 69090
+  end_ms: 72035
+  words:
+  - text: 'Only '
+    start_ms: 69090
+  - text: 'trust '
+    start_ms: 69380
+  - text: 'has '
+    start_ms: 69760
+  - text: 'a '
+    start_ms: 70010
+  - text: 'price '
+    start_ms: 70210
+  - text: 'to '
+    start_ms: 70710
+  - text: pay
+    start_ms: 71000
+- text: Like a flower in a hurricane
+  start_ms: 72530
+  end_ms: 75305
+  words:
+  - text: 'Like '
+    start_ms: 72530
+  - text: 'a '
+    start_ms: 72880
+  - text: 'flower '
+    start_ms: 72960
+  - text: 'in '
+    start_ms: 73430
+  - text: 'a '
+    start_ms: 73730
+  - text: hurricane
+    start_ms: 73880
+- text: We see the sun rise into another day
+  start_ms: 76050
+  end_ms: 78995
+  words:
+  - text: 'We '
+    start_ms: 76050
+  - text: 'see '
+    start_ms: 76150
+  - text: 'the '
+    start_ms: 76420
+  - text: 'sun '
+    start_ms: 76540
+  - text: 'rise '
+    start_ms: 76760
+  - text: 'into '
+    start_ms: 77120
+  - text: 'another '
+    start_ms: 77410
+  - text: day
+    start_ms: 78050
+- text: Only love never hesitates
+  start_ms: 80040
+  end_ms: 83210
+  words:
+  - text: 'Only '
+    start_ms: 80040
+  - text: 'love '
+    start_ms: 80530
+  - text: 'never '
+    start_ms: 81040
+  - text: hesitates
+    start_ms: 81540
+- text: Only trust has a price to pay
+  start_ms: 84080
+  end_ms: 87151
+  words:
+  - text: 'Only '
+    start_ms: 84080
+  - text: 'trust '
+    start_ms: 84610
+  - text: 'has '
+    start_ms: 85120
+  - text: 'a '
+    start_ms: 85450
+  - text: 'price '
+    start_ms: 85630
+  - text: 'to '
+    start_ms: 86090
+  - text: pay
+    start_ms: 86220
+- text: Like a flower in a hurricane
+  start_ms: 88030
+  end_ms: 90697
+  words:
+  - text: 'Like '
+    start_ms: 88030
+  - text: 'a '
+    start_ms: 88380
+  - text: 'flower '
+    start_ms: 88480
+  - text: 'in '
+    start_ms: 89010
+  - text: 'a '
+    start_ms: 89280
+  - text: hurricane
+    start_ms: 89570
+- text: I will die before I walk away, walk away
+  start_ms: 91020
+  end_ms: 94265
+  words:
+  - text: 'I '
+    start_ms: 91020
+  - text: 'will '
+    start_ms: 91080
+  - text: 'die '
+    start_ms: 91270
+  - text: 'before '
+    start_ms: 91630
+  - text: 'I '
+    start_ms: 91920
+  - text: 'walk '
+    start_ms: 92020
+  - text: 'away, '
+    start_ms: 92380
+  - text: 'walk '
+    start_ms: 93130
+  - text: away
+    start_ms: 93540
+- text: Thunder crashes
+  start_ms: 96040
+  end_ms: 98060
+  words:
+  - text: 'Thunder '
+    start_ms: 96040
+  - text: crashes
+    start_ms: 97030
+- text: Floods and flashes
+  start_ms: 99000
+  end_ms: 101683
+  words:
+  - text: 'Floods '
+    start_ms: 99000
+  - text: 'and '
+    start_ms: 99730
+  - text: flashes
+    start_ms: 100380
+- text: And my heart is achin'
+  start_ms: 102080
+  end_ms: 105042
+  words:
+  - text: 'And '
+    start_ms: 102080
+  - text: 'my '
+    start_ms: 102360
+  - text: 'heart '
+    start_ms: 102500
+  - text: 'is '
+    start_ms: 103330
+  - text: achin'
+    start_ms: 104020
+- text: '''Til I''m washed away once more'
+  start_ms: 105570
+  end_ms: 110069
+  words:
+  - text: '''Til '
+    start_ms: 105570
+  - text: 'I''m '
+    start_ms: 105730
+  - text: 'washed '
+    start_ms: 105980
+  - text: 'away '
+    start_ms: 107220
+  - text: 'once '
+    start_ms: 108590
+  - text: more
+    start_ms: 109370
+- text: Let's take it fast, just like a flash
+  start_ms: 125520
+  end_ms: 128016
+  words:
+  - text: 'Let''s '
+    start_ms: 125520
+  - text: 'take '
+    start_ms: 125810
+  - text: 'it '
+    start_ms: 125990
+  - text: 'fast, '
+    start_ms: 126120
+  - text: 'just '
+    start_ms: 126770
+  - text: 'like '
+    start_ms: 127150
+  - text: 'a '
+    start_ms: 127370
+  - text: flash
+    start_ms: 127640
+- text: And in a moment, we'll be gone like a second chance
+  start_ms: 128530
+  end_ms: 132100
+  words:
+  - text: 'And '
+    start_ms: 128530
+  - text: 'in '
+    start_ms: 128670
+  - text: 'a '
+    start_ms: 128770
+  - text: 'moment, '
+    start_ms: 128860
+  - text: 'we''ll '
+    start_ms: 129530
+  - text: 'be '
+    start_ms: 129820
+  - text: 'gone '
+    start_ms: 130130
+  - text: 'like '
+    start_ms: 130380
+  - text: 'a '
+    start_ms: 130690
+  - text: 'second '
+    start_ms: 130920
+  - text: chance
+    start_ms: 131450
+- text: You and me, we don't let this life go rushin' past (oh)
+  start_ms: 132520
+  end_ms: 137873
+  words:
+  - text: 'You '
+    start_ms: 132520
+  - text: 'and '
+    start_ms: 132620
+  - text: 'me, '
+    start_ms: 132850
+  - text: 'we '
+    start_ms: 133070
+  - text: 'don''t '
+    start_ms: 133560
+  - text: 'let '
+    start_ms: 133820
+  - text: 'this '
+    start_ms: 134030
+  - text: 'life '
+    start_ms: 134380
+  - text: 'go '
+    start_ms: 134690
+  - text: 'rushin'' '
+    start_ms: 134940
+  - text: 'past '
+    start_ms: 135310
+  - text: (oh)
+    start_ms: 135750
+- text: I'll live it to the very last breath
+  start_ms: 139510
+  end_ms: 141042
+  words:
+  - text: 'I''ll '
+    start_ms: 139510
+  - text: 'live '
+    start_ms: 139610
+  - text: 'it '
+    start_ms: 139690
+  - text: 'to '
+    start_ms: 139710
+  - text: 'the '
+    start_ms: 139780
+  - text: 'very '
+    start_ms: 139870
+  - text: 'last '
+    start_ms: 139920
+  - text: breath
+    start_ms: 139950
+- text: Only love never hesitates
+  start_ms: 149090
+  end_ms: 151685
+  words:
+  - text: 'Only '
+    start_ms: 149090
+  - text: 'love '
+    start_ms: 149410
+  - text: 'never '
+    start_ms: 149630
+  - text: hesitates
+    start_ms: 149980
+- text: Only trust has a price to pay
+  start_ms: 152510
+  end_ms: 155443
+  words:
+  - text: 'Only '
+    start_ms: 152510
+  - text: 'trust '
+    start_ms: 152820
+  - text: 'has '
+    start_ms: 153090
+  - text: 'a '
+    start_ms: 153660
+  - text: 'price '
+    start_ms: 153980
+  - text: 'to '
+    start_ms: 154430
+  - text: pay
+    start_ms: 154640
+- text: Like a flower in a hurricane
+  start_ms: 156030
+  end_ms: 158859
+  words:
+  - text: 'Like '
+    start_ms: 156030
+  - text: 'a '
+    start_ms: 156380
+  - text: 'flower '
+    start_ms: 156560
+  - text: 'in '
+    start_ms: 157090
+  - text: 'a '
+    start_ms: 157400
+  - text: hurricane
+    start_ms: 157720
+- text: We see the sun rise into another day
+  start_ms: 159570
+  end_ms: 162656
+  words:
+  - text: 'We '
+    start_ms: 159570
+  - text: 'see '
+    start_ms: 159630
+  - text: 'the '
+    start_ms: 159850
+  - text: 'sun '
+    start_ms: 160030
+  - text: 'rise '
+    start_ms: 160440
+  - text: 'into '
+    start_ms: 160700
+  - text: 'another '
+    start_ms: 161050
+  - text: day
+    start_ms: 162050
+- text: Only love never hesitates
+  start_ms: 164050
+  end_ms: 166691
+  words:
+  - text: 'Only '
+    start_ms: 164050
+  - text: 'love '
+    start_ms: 164350
+  - text: 'never '
+    start_ms: 164740
+  - text: hesitates
+    start_ms: 165310
+- text: Only trust has a price to pay
+  start_ms: 167520
+  end_ms: 170753
+  words:
+  - text: 'Only '
+    start_ms: 167520
+  - text: 'trust '
+    start_ms: 168080
+  - text: 'has '
+    start_ms: 168630
+  - text: 'a '
+    start_ms: 169110
+  - text: 'price '
+    start_ms: 169360
+  - text: 'to '
+    start_ms: 169780
+  - text: pay
+    start_ms: 170090
+- text: Like a flower in a hurricane
+  start_ms: 171520
+  end_ms: 174237
+  words:
+  - text: 'Like '
+    start_ms: 171520
+  - text: 'a '
+    start_ms: 171930
+  - text: 'flower '
+    start_ms: 172070
+  - text: 'in '
+    start_ms: 172610
+  - text: 'a '
+    start_ms: 172860
+  - text: hurricane
+    start_ms: 173090
+- text: I will die before I walk away, walk away
+  start_ms: 174580
+  end_ms: 177648
+  words:
+  - text: 'I '
+    start_ms: 174580
+  - text: 'will '
+    start_ms: 174640
+  - text: 'die '
+    start_ms: 174860
+  - text: 'before '
+    start_ms: 175150
+  - text: 'I '
+    start_ms: 175480
+  - text: 'walk '
+    start_ms: 175560
+  - text: 'away, '
+    start_ms: 175870
+  - text: 'walk '
+    start_ms: 176540
+  - text: away
+    start_ms: 177100
+- text: ('Cause you know) you know I think about it now and then (uh-huh)
+  start_ms: 180090
+  end_ms: 184173
+  words:
+  - text: '(''Cause '
+    start_ms: 180090
+  - text: 'you '
+    start_ms: 180230
+  - text: 'know) '
+    start_ms: 180270
+  - text: 'you '
+    start_ms: 180500
+  - text: 'know '
+    start_ms: 180840
+  - text: 'I '
+    start_ms: 180950
+  - text: 'think '
+    start_ms: 181020
+  - text: 'about '
+    start_ms: 181400
+  - text: 'it '
+    start_ms: 181820
+  - text: 'now '
+    start_ms: 181900
+  - text: 'and '
+    start_ms: 182340
+  - text: 'then '
+    start_ms: 182730
+  - text: (uh-
+    start_ms: 182940
+  - text: huh)
+    start_ms: 183510
+- text: Is it a matter of not if, but when? (Uh-huh)
+  start_ms: 184500
+  end_ms: 187662
+  words:
+  - text: 'Is '
+    start_ms: 184500
+  - text: 'it '
+    start_ms: 184580
+  - text: 'a '
+    start_ms: 184700
+  - text: 'matter '
+    start_ms: 184850
+  - text: 'of '
+    start_ms: 185210
+  - text: 'not '
+    start_ms: 185320
+  - text: 'if, '
+    start_ms: 185710
+  - text: 'but '
+    start_ms: 186050
+  - text: 'when? '
+    start_ms: 186440
+  - text: (Uh-
+    start_ms: 187000
+  - text: huh)
+    start_ms: 187220
+- text: Somethin' beautiful comin' to an end (an end)
+  start_ms: 188030
+  end_ms: 191517
+  words:
+  - text: 'Somethin'' '
+    start_ms: 188030
+  - text: 'beautiful '
+    start_ms: 188420
+  - text: 'comin'' '
+    start_ms: 188850
+  - text: 'to '
+    start_ms: 189270
+  - text: 'an '
+    start_ms: 189490
+  - text: 'end '
+    start_ms: 189730
+  - text: '(an '
+    start_ms: 190240
+  - text: end)
+    start_ms: 190850
+- text: And if we ever get there
+  start_ms: 192060
+  end_ms: 193960
+  words:
+  - text: 'And '
+    start_ms: 192060
+  - text: 'if '
+    start_ms: 192349
+  - text: 'we '
+    start_ms: 192469
+  - text: 'ever '
+    start_ms: 192679
+  - text: 'get '
+    start_ms: 192988
+  - text: there
+    start_ms: 193447
+plain: |-
+  Only love never hesitates
+  Only trust has a price to pay
+  Like a flower in a hurricane
+  We see the sun rise into another day
+
+  Only love never hesitates
+  Only trust has a price to pay
+  Like a flower in a hurricane
+  I will die before I walk away, walk away
+
+  Thunder crashes
+  Floods and flashes
+  And my heart is achin'
+  'Til I'm washed away once more
+
+  Let's take it fast, just like a flash
+  And in a moment, we'll be gone like a second chance
+  You and me, we don't let this life go rushin' past (oh)
+  I'll live it to the very last breath
+
+  Only love never hesitates
+  Only trust has a price to pay
+  Like a flower in a hurricane
+  We see the sun rise into another day
+
+  Only love never hesitates
+  Only trust has a price to pay
+  Like a flower in a hurricane
+  I will die before I walk away, walk away
+
+  ('Cause you know) you know I think about it now and then (uh-huh)
+  Is it a matter of not if, but when? (Uh-huh)
+  Somethin' beautiful comin' to an end (an end)
+  And if we ever get there
+"#;
