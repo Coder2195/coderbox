@@ -1,6 +1,7 @@
 mod components;
 mod core;
 mod pages;
+mod testing;
 
 use dioxus::{
   desktop::{

@@ -1,23 +1,20 @@
-use std::time::Duration;
-
 use dioxus::prelude::*;
-use subtitler::{Subtitle, SubtitleFormat};
 
 use crate::core::{
-  lyrics::LYRICS,
+  lyrics::{LyricLine, LYRICS},
   player::{seek, POSITION},
 };
 
 #[derive(PartialEq, Clone, Props)]
 struct LyricLineProps {
-  subtitle: Subtitle,
+  lyric_line: LyricLine,
 }
 
 #[component]
-pub fn LyricLine(LyricLineProps { subtitle }: LyricLineProps) -> Element {
+pub fn LyricLine(LyricLineProps { lyric_line }: LyricLineProps) -> Element {
   let current_pos = *POSITION.read();
-  let start_pos = Duration::from_millis(subtitle.start);
-  let should_bold = start_pos <= current_pos && current_pos < Duration::from_millis(subtitle.end);
+  let start_pos = lyric_line.start_ms_duration();
+  let should_bold = start_pos <= current_pos && current_pos < lyric_line.end_ms_duration();
   let bold_class = if should_bold { "font-bold" } else { "" };
 
   rsx! {
@@ -26,7 +23,7 @@ pub fn LyricLine(LyricLineProps { subtitle }: LyricLineProps) -> Element {
         seek(start_pos);
       },
       class: "appearance-none border-0 {bold_class} text-3xl",
-      {subtitle.plaintext()}
+      {lyric_line.text}
     }
   }
 }
@@ -40,16 +37,17 @@ pub fn Lyrics() -> Element {
     }
 
     div {
+      class: "text-center",
       {
         if let Some(lyrics) = LYRICS.read().as_ref() {
           rsx! {
             div {
               class: "flex justify-center flex-col",
               {
-                lyrics.subtitles().iter().map(|subtitle| {
+                lyrics.lines().iter().map(|line| {
                   rsx! {
                     LyricLine {
-                      subtitle: subtitle.clone()
+                      lyric_line: line.clone()
                     }
                   }
                 })

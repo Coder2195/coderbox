@@ -6,7 +6,10 @@ use dioxus_sdk_time::use_interval;
 use std::str::FromStr;
 
 use crate::{
-  core::player::{poll_position, seek, toggle_play, CAN_SEEK, PAUSED, POSITION},
+  core::{
+    format::duration_seconds_fmt,
+    player::{poll_position, seek, toggle_play, CAN_SEEK, PAUSED, POSITION},
+  },
   Route,
 };
 
@@ -15,12 +18,14 @@ use icons::{MicVocal, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward};
 #[component]
 pub fn Controls() -> Element {
   let paused = *PAUSED.read();
+  let mut dragging_position: Signal<Option<f64>> = use_signal(|| None);
   let can_seek = *CAN_SEEK.read();
-  let mut should_poll = use_signal(|| true);
   let length = 3 * 60 + 48;
+  let position_seconds = POSITION.read().as_secs_f64();
+  let resolved_position = dragging_position.read().unwrap_or(position_seconds);
 
   use_interval(Duration::from_secs_f64(0.25), move |_| {
-    if !*should_poll.read() || paused {
+    if dragging_position.read().is_some() || paused {
       return;
     }
     poll_position();
@@ -40,28 +45,41 @@ pub fn Controls() -> Element {
         }
       }
       div {
-        class: "flex-1 flex flex-col",
+        class: "flex-1 flex flex-col h-full justify-between",
 
         input {
           r#type: "range",
-          class: "w-full h-10",
+          class: "w-full pt-2",
           min: 0,
           step: 0.25,
           max: length,
           disabled: !can_seek,
-          value: POSITION.read().as_secs_f64(),
+          value: resolved_position,
 
-          onpointerdown: move |_| {
-            should_poll.set(false);
-          },
-          onpointerup: move |_| {
-            should_poll.set(true);
-          },
-
-          onchange: |e| {
-            if let Ok(position) = f64::from_str(e.value().as_str()).map(Duration::from_secs_f64) {
-              seek(position);
+          oninput: move |e| {
+            if let Ok(position) = f64::from_str(e.value().as_str()) {
+              *dragging_position.write() = Some(position);
             }
+          },
+
+          onchange: move |e| {
+            if let Ok(position) = f64::from_str(e.value().as_str()).map(Duration::from_secs_f64) {
+
+              seek(position);
+
+              *dragging_position.write() = None;
+            }
+          }
+        }
+
+        div {
+          class: "flex items-stretch justify-between text-sm w-full -mb-6 -mt-2",
+          span {
+            {duration_seconds_fmt(resolved_position)}
+          }
+
+          span {
+            "Song len"
           }
         }
 
