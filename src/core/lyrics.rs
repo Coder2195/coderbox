@@ -1,4 +1,4 @@
-use std::{str::FromStr, time::Duration};
+use std::{rc::Rc, time::Duration};
 
 use dioxus::signals::GlobalSignal;
 use serde::Deserialize;
@@ -10,7 +10,7 @@ pub struct Lyricsfile {
   // pub version: String,
   metadata: Metadata,
   #[serde(default)]
-  lines: Vec<LyricLine>,
+  lines: Vec<Line>,
   pub plain: Option<String>,
 }
 
@@ -19,11 +19,11 @@ impl Lyricsfile {
     &self.metadata
   }
 
-  pub fn lines(&self) -> &Vec<LyricLine> {
+  pub fn lines(&self) -> &Vec<Line> {
     &self.lines
   }
 
-  pub fn lines_mut(&mut self) -> &mut Vec<LyricLine> {
+  pub fn lines_mut(&mut self) -> &mut Vec<Line> {
     &mut self.lines
   }
 
@@ -38,10 +38,10 @@ impl Lyricsfile {
       }
 
       if last_line_end_ms + gap_threshold < end_ms {
-        lines.push(LyricLine::new_music(last_line_end_ms, end_ms));
+        lines.push(Line::new_music(last_line_end_ms, end_ms));
       }
     } else {
-      lines.push(LyricLine::new_music(0, end_ms));
+      lines.push(Line::new_music(0, end_ms));
     }
   }
 
@@ -51,7 +51,7 @@ impl Lyricsfile {
     if let Some(first_line) = lines.first() {
       let first_start_ms = first_line.start_ms;
       if first_start_ms > gap_threshold {
-        lines.insert(0, LyricLine::new_music(0, first_start_ms));
+        lines.insert(0, Line::new_music(0, first_start_ms));
       }
     } else {
       return;
@@ -64,7 +64,7 @@ impl Lyricsfile {
       if potential_start == u64::MAX {
         lines[i].end_ms = lines[i + 1].start_ms;
       } else if potential_end - potential_start > gap_threshold {
-        lines.insert(i + 1, LyricLine::new_music(potential_start, potential_end));
+        lines.insert(i + 1, Line::new_music(potential_start, potential_end));
       }
     }
   }
@@ -82,19 +82,20 @@ const fn u64_max() -> u64 {
 }
 
 #[derive(Debug, Deserialize, PartialEq, Clone)]
-pub struct LyricLine {
-  #[serde(default = "LyricLine::music")]
-  pub text: String,
+pub struct Line {
+  #[serde(default = "Line::music")]
+  pub text: Rc<String>,
   pub start_ms: u64,
   #[serde(default = "u64_max")]
   pub end_ms: u64,
 }
 
-impl LyricLine {
-  pub fn music() -> String {
-    "♫".to_string()
+impl Line {
+  pub fn music() -> Rc<String> {
+    Rc::new("♫".to_string())
   }
-  pub fn new(text: String, start_ms: u64, end_ms: u64) -> Self {
+
+  pub fn new_rc(text: Rc<String>, start_ms: u64, end_ms: u64) -> Self {
     Self {
       text,
       start_ms,
@@ -102,8 +103,12 @@ impl LyricLine {
     }
   }
 
+  pub fn new(text: String, start_ms: u64, end_ms: u64) -> Self {
+    Self::new_rc(Rc::new(text), start_ms, end_ms)
+  }
+
   pub fn new_music(start_ms: u64, end_ms: u64) -> Self {
-    Self::new(Self::music(), start_ms, end_ms)
+    Self::new_rc(Self::music(), start_ms, end_ms)
   }
 
   pub fn start_ms_duration(&self) -> Duration {

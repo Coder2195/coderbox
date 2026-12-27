@@ -17,7 +17,7 @@ use dioxus::{
 
 use crate::pages::{Home, Lyrics};
 use crate::{
-  components::layout::{Controls, Navbar},
+  components::ui::{Controls, Navbar},
   core::player::{load_sample, toggle_play},
 };
 
