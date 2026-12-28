@@ -1,7 +1,6 @@
 use std::time::Duration;
 
 use dioxus::prelude::*;
-use dioxus_router::components::Link;
 use dioxus_sdk_time::use_interval;
 use std::str::FromStr;
 
@@ -14,6 +13,30 @@ use crate::{
 };
 
 use icons::{MicVocal, Pause, Play, Repeat, Shuffle, SkipBack, SkipForward};
+
+#[component]
+fn LyricsButton() -> Element {
+  let nav = navigator();
+  let route: Route = use_route();
+
+  rsx! {
+    button {
+      onclick: move |_| {
+        if route == (Route::Lyrics {}) {
+          if nav.can_go_back() {
+            nav.go_back();
+          } else {
+            nav.push(Route::Home {  });
+          }
+        } else {
+          nav.push(Route::Lyrics {  });
+        }
+      },
+      class: "aspect-square h-10",
+      MicVocal {  }
+    }
+  }
+}
 
 #[derive(Clone, PartialEq, Props)]
 struct SliderProps {
@@ -163,11 +186,7 @@ pub fn Controls() -> Element {
 
       div {
         class: "w-1/4 flex justify-center items-center",
-        Link {
-          to: Route::Lyrics {},
-          class: "button aspect-square h-10",
-          MicVocal {  }
-        }
+        LyricsButton {  }
       }
     }
   }

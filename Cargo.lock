@@ -599,6 +599,7 @@ dependencies = [
  "dioxus-sdk-time",
  "directories",
  "icons",
+ "indexmap",
  "reqwest 0.13.5",
  "rodio",
  "serde",

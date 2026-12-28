@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use icons::RefreshCw;
 
 #[derive(PartialEq, Clone, Props)]
 pub struct SyncButtonProps {
@@ -12,7 +13,7 @@ pub fn SyncButton(SyncButtonProps { mut should_scroll }: SyncButtonProps) -> Ele
   } else {
     rsx! {
       button {
-        class: "fixed top-8 left-1/2 -translate-1/2 z-50 bg-black",
+        class: "fixed top-8 left-1/2 -translate-1/2 z-50 bg-black px-4 rounded-full text-xl flex gap-2 items-center",
         onclick: move |_| {
           should_scroll.set(true);
           document::eval(r#"document.querySelector(".lyric-line-not-visited")?.scrollIntoView({
@@ -21,6 +22,7 @@ pub fn SyncButton(SyncButtonProps { mut should_scroll }: SyncButtonProps) -> Ele
             block: 'center'
           });"#);
         },
+        RefreshCw {}
         "Sync"
       }
     }
