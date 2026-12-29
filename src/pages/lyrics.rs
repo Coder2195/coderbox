@@ -2,13 +2,15 @@ use dioxus::prelude::*;
 
 use crate::{
   components::lyrics::{LyricLine, SyncButton},
-  core::lyrics::LYRICS,
+  core::lyrics::parse_lyrics,
+  testing::sample_lyrics,
 };
 
 #[component]
 pub fn Lyrics() -> Element {
   let mut should_scroll = Signal::new(true);
 
+  let lyrics = Signal::new(parse_lyrics(sample_lyrics::FIREFLIES).ok());
   rsx! {
     main {
       onwheel: move |_| {
@@ -24,7 +26,7 @@ pub fn Lyrics() -> Element {
       div {
         class: "text-center",
         {
-          if let Some(lyrics) = LYRICS.read().as_ref() {
+          if let Some(lyrics) = lyrics.read().as_ref() {
             rsx! {
               div {
                 class: "flex justify-center flex-col",

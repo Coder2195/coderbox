@@ -15,10 +15,13 @@ use dioxus::{
   prelude::*,
 };
 
-use crate::pages::{Home, Lyrics};
 use crate::{
   components::ui::{Controls, Navbar},
   core::player::{load_sample, toggle_play},
+};
+use crate::{
+  core::database::setup_database,
+  pages::{Home, Lyrics},
 };
 
 #[derive(Debug, Clone, Routable, PartialEq)]
@@ -36,6 +39,7 @@ const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 
 fn setup() {
   load_sample();
+  setup_database().unwrap()
 }
 
 fn main() {

@@ -56,7 +56,7 @@ pub fn LyricLine(
         seek(start_pos + Duration::from_millis(50));
       },
       class: "appearance-none border-0 {bold_class} {gray_class} text-3xl block",
-      {lyric_line.text.as_str()}
+      {lyric_line.text.as_ref()}
     }
   }
 }

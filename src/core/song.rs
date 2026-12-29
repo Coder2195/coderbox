@@ -7,8 +7,9 @@ use crate::core::playlist::Playlist;
 
 pub struct Song {
   id: i32,
-  name: Arc<String>,
-  author: Arc<String>,
+  name: Arc<str>,
+  author: Arc<str>,
+  lyrics: Option<Arc<str>>,
   playlists: HashMap<i32, Arc<Mutex<Playlist>>>,
 }
 
@@ -17,20 +18,20 @@ impl Song {
     self.id
   }
 
-  pub fn set_name(&mut self, name: Arc<String>) {
+  pub fn set_name(&mut self, name: Arc<str>) {
     self.name = name;
   }
 
   pub fn set_name_string(&mut self, name: String) {
-    self.set_name(Arc::new(name));
+    self.set_name(Arc::from(name));
   }
 
-  pub fn set_author(&mut self, author: Arc<String>) {
+  pub fn set_author(&mut self, author: Arc<str>) {
     self.author = author;
   }
 
   pub fn set_author_string(&mut self, author: String) {
-    self.set_author(Arc::new(author));
+    self.set_author(Arc::from(author));
   }
 
   pub fn add_to_playlist(&mut self, playlist: Arc<Mutex<Playlist>>) {

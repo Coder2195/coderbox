@@ -16,6 +16,8 @@ reqwest = { version = "0.13.5", features = ["json"] }
 serde = { version = "1.0.230", features = ["derive", "rc"] }
 serde-saphyr = "3.2.0"
 indexmap = "2.15.0"
+rusqlite = "0.44.0"
+rand = "0.10.5"
 
 [features]
 default = ["desktop"]

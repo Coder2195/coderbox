@@ -1,6 +1,6 @@
 use std::sync::{Arc, Mutex};
 
-use indexmap::IndexMap;
+use indexmap::{IndexMap, map::Values};
 
 use crate::core::song::Song;
 
@@ -23,5 +23,9 @@ impl Playlist {
   pub fn link(playlist: Arc<Mutex<Playlist>>, song: Arc<Mutex<Song>>) {
     playlist.lock().unwrap().add_song(song.clone());
     song.lock().unwrap().add_to_playlist(playlist);
+  }
+
+  pub fn songs(&self) -> Values<'_, i32, Arc<Mutex<Song>>> {
+    self.songs.values()
   }
 }

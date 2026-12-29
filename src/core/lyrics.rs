@@ -1,4 +1,4 @@
-use std::{rc::Rc, time::Duration};
+use std::{sync::Arc, time::Duration};
 
 use dioxus::signals::GlobalSignal;
 use serde::Deserialize;
@@ -84,18 +84,18 @@ const fn u64_max() -> u64 {
 #[derive(Debug, Deserialize, PartialEq, Clone)]
 pub struct Line {
   #[serde(default = "Line::music")]
-  pub text: Rc<String>,
+  pub text: Arc<str>,
   pub start_ms: u64,
   #[serde(default = "u64_max")]
   pub end_ms: u64,
 }
 
 impl Line {
-  pub fn music() -> Rc<String> {
-    Rc::new("♫".to_string())
+  pub fn music() -> Arc<str> {
+    Arc::from("♫")
   }
 
-  pub fn new_rc(text: Rc<String>, start_ms: u64, end_ms: u64) -> Self {
+  pub fn new_rc(text: Arc<str>, start_ms: u64, end_ms: u64) -> Self {
     Self {
       text,
       start_ms,
@@ -103,8 +103,8 @@ impl Line {
     }
   }
 
-  pub fn new(text: String, start_ms: u64, end_ms: u64) -> Self {
-    Self::new_rc(Rc::new(text), start_ms, end_ms)
+  pub fn new(text: &str, start_ms: u64, end_ms: u64) -> Self {
+    Self::new_rc(Arc::from(text), start_ms, end_ms)
   }
 
   pub fn new_music(start_ms: u64, end_ms: u64) -> Self {
@@ -126,10 +126,7 @@ impl Line {
   }
 }
 
-pub static LYRICS: GlobalSignal<Option<Lyricsfile>> =
-  GlobalSignal::new(|| parse(sample_lyrics::HURRICANE).ok());
-
-fn parse(content: &str) -> Result<Lyricsfile, serde_saphyr::Error> {
+pub fn parse_lyrics(content: &str) -> Result<Lyricsfile, serde_saphyr::Error> {
   serde_saphyr::from_str(content).map(|mut f: Lyricsfile| {
     f.fill_gaps(2000);
     if let Some(duration_ending) = f.metadata().duration_ms {
@@ -138,4 +135,8 @@ fn parse(content: &str) -> Result<Lyricsfile, serde_saphyr::Error> {
 
     f
   })
+}
+
+fn _assert_thread_safe(x: &Lyricsfile) -> impl Send + Sync {
+  x
 }
