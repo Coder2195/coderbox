@@ -1,17 +1,13 @@
-use std::{sync::Arc, time::Duration};
+use std::{rc::Rc, sync::Arc, time::Duration};
 
-use dioxus::signals::GlobalSignal;
 use serde::Deserialize;
 
-use crate::testing::sample_lyrics;
-
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct Lyricsfile {
   // pub version: String,
-  metadata: Metadata,
+  metadata: Arc<Metadata>,
   #[serde(default)]
   lines: Vec<Line>,
-  pub plain: Option<String>,
 }
 
 impl Lyricsfile {
@@ -70,7 +66,7 @@ impl Lyricsfile {
   }
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Clone)]
 pub struct Metadata {
   #[serde(default)]
   pub instrumental: bool,

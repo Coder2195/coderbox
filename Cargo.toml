@@ -18,6 +18,8 @@ serde-saphyr = "3.2.0"
 indexmap = "2.15.0"
 rusqlite = "0.44.0"
 rand = "0.10.5"
+tokio = "1.55.1"
+futures-util = "0.3.34"
 
 [features]
 default = ["desktop"]
