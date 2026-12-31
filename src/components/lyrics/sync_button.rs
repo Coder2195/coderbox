@@ -8,10 +8,8 @@ pub struct SyncButtonProps {
 
 #[component]
 pub fn SyncButton(SyncButtonProps { mut should_scroll }: SyncButtonProps) -> Element {
-  if should_scroll() {
-    rsx! {}
-  } else {
-    rsx! {
+  rsx! {
+    if !should_scroll() {
       button {
         class: "fixed top-8 left-1/2 -translate-1/2 z-50 bg-black px-4 rounded-full text-xl flex gap-2 items-center",
         onclick: move |_| {

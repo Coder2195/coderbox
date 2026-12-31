@@ -23,7 +23,7 @@
 	}
 
 	* {
-		@apply border-white stroke-[1.5] stroke-white;
+		@apply border-zinc-600 stroke-[1.5] stroke-white;
 		font-family: "Inter Tight", sans-serif;
 	}
 
@@ -50,7 +50,7 @@
 		@apply appearance-none focus:outline-none overflow-visible;
 	}
 	input[type="range"]::-webkit-slider-runnable-track {
-		@apply cursor-pointer bg-black rounded-full border h-1.5 transition-all duration-300 p-0;
+		@apply cursor-pointer bg-black rounded-full border h-1.5 transition-all duration-300 p-0 border-zinc-600;
 	}
 	input[type="range"]::-webkit-slider-thumb {
 		box-sizing: content-box;

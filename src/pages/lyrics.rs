@@ -36,47 +36,40 @@ pub fn Lyrics() -> Element {
     }
   });
 
-  let content = match lyrics.read().as_ref() {
-    LoadingResult::Ok(lyrics) => {
-      if lyrics.metadata().instrumental {
-        rsx! {
+  let content = rsx! {
+    match lyrics.read().as_ref() {
+      LoadingResult::Ok(lyrics) => rsx! {
+        if lyrics.metadata().instrumental {
           h2 { "No lyrics to show!" }
-        }
-      } else {
-        rsx! {
+        } else {
           div {
             class: "flex justify-center flex-col",
-            {
-              lyrics.lines().iter().enumerate().map(|(line_number, line)| {
-                rsx! {
-                  LyricLine {
-                    lyric_line: line.clone(),
-                    should_scroll,
-                    line_number
-                  }
-                }
-              })
+            for (line_number, line) in lyrics.lines().iter().enumerate() {
+              LyricLine {
+                lyric_line: line.clone(),
+                should_scroll,
+                line_number
+              }
             }
           }
         }
-      }
-    }
-
-    LoadingResult::Err(e) => rsx! {
-      h2 { "Error loading lyrics!" }
-      code {
-        {e.to_string()}
-      }
-    },
-    LoadingResult::Loading => rsx! {
-      div {
-        class: "min-h-20 h-[calc(100dvh-16rem)] w-full flex items-center justify-center",
-
-        LoadingCircle {
-          class: "w-16 h-16"
+      },
+      LoadingResult::Err(e) => rsx! {
+        h2 { "Error loading lyrics!" }
+        code {
+          {e.to_string()}
         }
-      }
-    },
+      },
+      LoadingResult::Loading => rsx! {
+        div {
+          class: "min-h-20 h-[calc(100dvh-16rem)] w-full flex items-center justify-center",
+
+          LoadingCircle {
+            class: "w-16 h-16"
+          }
+        }
+      },
+    }
   };
 
   rsx! {

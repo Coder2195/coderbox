@@ -161,16 +161,11 @@ pub fn Controls() -> Element {
             onclick: |_| {
               toggle_play();
             },
-            {
-              if paused {
-                rsx! {
-                  Play {  }
-                }
-              } else {
-                rsx! {
-                  Pause {  }
-                }
-              }
+
+            if paused {
+              Play {  }
+            } else {
+              Pause {  }
             }
           }
           button {

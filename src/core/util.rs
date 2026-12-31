@@ -16,10 +16,7 @@ pub enum LoadingResult<T, E> {
 
 impl<T, E> LoadingResult<T, E> {
   pub fn loading(&self) -> bool {
-    match self {
-      LoadingResult::Loading => true,
-      _ => false,
-    }
+    matches!(self, LoadingResult::Loading)
   }
 }
 
