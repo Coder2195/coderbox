@@ -57,6 +57,10 @@
 		@apply appearance-none h-3 w-3 rounded-full bg-black border-2 cursor-pointer -mt-1.5;
 	}
 
+	input:not([type="range"]) {
+		@apply border px-2 p-1 rounded-lg;
+	}
+
 	main {
 		@apply h-full overflow-auto relative;
 	}

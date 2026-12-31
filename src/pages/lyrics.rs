@@ -1,28 +1,39 @@
-use std::time::Duration;
+use std::error::Error;
 
 use dioxus::prelude::*;
-use tokio::time::sleep;
+use tokio::sync::oneshot;
 
 use crate::{
+  AppContext,
   components::{
-    lyrics::{LyricLine, SyncButton},
+    lyrics::{LyricLine, LyricsSearch, SyncButton},
     ui::LoadingCircle,
   },
   core::{
-    lyrics::{Lyricsfile, parse_lyrics},
+    lyrics::{LyricsResponse, Lyricsfile},
     util::LoadingResult,
   },
-  testing::sample_lyrics,
 };
 
 #[component]
 pub fn Lyrics() -> Element {
   let mut should_scroll: Signal<bool> = use_signal(|| true);
-  let mut lyrics = use_signal(|| LoadingResult::Loading::<Lyricsfile, serde_saphyr::Error>);
+  let mut lyrics =
+    use_signal(|| LoadingResult::Loading::<Lyricsfile, Box<dyn Error + Send + Sync>>);
+  let AppContext { lyrics_tx }: AppContext = use_context();
 
-  use_future(move || async move {
-    sleep(Duration::from_millis(2000)).await;
-    *lyrics.write() = parse_lyrics(sample_lyrics::FIREFLIES).into();
+  use_future(move || {
+    let lyrics_tx = lyrics_tx.clone();
+    async move {
+      let (tx, rx) = oneshot::channel::<LyricsResponse>();
+      lyrics_tx
+        .send((1, 38194545, false, tx))
+        .expect("Lyrics tx should not be broken");
+      let response = rx.await;
+      if let Ok(response) = response {
+        *lyrics.write() = response.into();
+      }
+    }
   });
 
   let content = match lyrics.read().as_ref() {
@@ -54,7 +65,7 @@ pub fn Lyrics() -> Element {
     LoadingResult::Err(e) => rsx! {
       h2 { "Error loading lyrics!" }
       code {
-        {e.render()}
+        {e.to_string()}
       }
     },
     LoadingResult::Loading => rsx! {
@@ -70,22 +81,20 @@ pub fn Lyrics() -> Element {
 
   rsx! {
     main {
+      class: "text-center",
       onwheel: move |_| {
         *should_scroll.write() = false;
       },
 
       SyncButton { should_scroll }
+
+
       h1 {
-        class: "text-center",
         "Lyrics"
       }
 
-      div {
-        class: "text-center",
-        {
-          content
-        }
-      }
+      LyricsSearch { lyrics }
+      {content}
     }
   }
 }

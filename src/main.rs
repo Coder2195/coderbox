@@ -3,6 +3,8 @@ mod core;
 mod pages;
 mod testing;
 
+use std::thread;
+
 use dioxus::{
   desktop::{
     Config, WindowBuilder, WindowEvent,
@@ -14,10 +16,18 @@ use dioxus::{
   },
   prelude::*,
 };
+use rusqlite::Connection;
+use tokio::sync::mpsc::UnboundedSender;
+use tokio::sync::mpsc::unbounded_channel;
 
 use crate::{
   components::ui::{Controls, Navbar},
-  core::player::{load_sample, toggle_play},
+  core::{
+    database::load_entries,
+    location::DATABASE_PATH,
+    lyrics::{LyricsRequest, lyrics_main},
+    player::{load_sample, toggle_play},
+  },
 };
 use crate::{
   core::database::setup_database,
@@ -39,12 +49,23 @@ const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 
 fn setup() {
   load_sample();
-  setup_database().unwrap()
+  let connection = Connection::open(DATABASE_PATH.as_path()).unwrap();
+  setup_database(connection)
+    .map(|connection| load_entries(connection).unwrap())
+    .unwrap();
+}
+
+#[derive(Debug, Clone)]
+pub struct AppContext {
+  pub lyrics_tx: UnboundedSender<LyricsRequest>,
 }
 
 fn main() {
   setup();
 
+  let (lyrics_tx, lyrics_rx) = unbounded_channel::<LyricsRequest>();
+
+  let lyrics_thread = thread::spawn(|| lyrics_main(lyrics_rx));
   dioxus::LaunchBuilder::new()
     .with_cfg(
       Config::default().with_window(
@@ -53,9 +74,16 @@ fn main() {
           .with_title("Coderbox"),
       ),
     )
+    .with_context(AppContext {
+      lyrics_tx: lyrics_tx.clone(),
+    })
     .launch(App);
+
+  drop(lyrics_tx);
+  lyrics_thread.join().unwrap();
 }
 
+#[allow(clippy::collapsible_if)]
 #[component]
 fn App() -> Element {
   use_wry_event_handler(move |event, _| {

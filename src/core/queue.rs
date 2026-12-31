@@ -1,6 +1,6 @@
 use std::{
   collections::LinkedList,
-  sync::{Arc, Mutex},
+  sync::{Arc, LazyLock, Mutex},
 };
 
 use rand::seq::SliceRandom;
@@ -58,7 +58,7 @@ impl SongQueue {
   }
 
   pub fn has_previous(&self) -> bool {
-    !self.played_songs.is_empty() && (self.repeat_mode != RepeatQueue || self.songs.len() > 1)
+    !self.played_songs.is_empty()
   }
 
   pub fn previous(&mut self) {
@@ -71,32 +71,54 @@ impl SongQueue {
     }
   }
 
-  pub fn clear(&mut self) {
+  pub fn clear(&mut self) -> Option<Arc<Mutex<Song>>> {
+    let current_song = self.songs.pop_front();
     self.songs.clear();
     self.played_songs.clear();
     self.queue_playlist = None;
+    current_song
   }
 
-  pub fn set_playlist(&mut self, playlist: Arc<Mutex<Playlist>>) {
-    self.clear();
+  fn populate_songs_shuffled<'a>(
+    &mut self,
+    songs: impl Iterator<Item = &'a Arc<Mutex<Song>>>,
+    current_song: Option<Arc<Mutex<Song>>>,
+  ) {
+    songs.for_each(|song| {
+      if let Some(current_song) = &current_song
+        && Arc::ptr_eq(current_song, song)
+      {
+        self.songs.push_front(song.clone())
+      } else {
+        self.songs.push_back(song.clone())
+      }
+    });
+  }
 
-    let mut lock = playlist.lock();
-    let songs = lock.as_mut().unwrap().songs();
-
+  pub fn populate_songs<'a>(
+    &mut self,
+    songs: impl Iterator<Item = &'a Arc<Mutex<Song>>>,
+    current_song: Option<Arc<Mutex<Song>>>,
+  ) {
     if self.shuffle {
       let mut song_vec: Vec<&Arc<Mutex<Song>>> = songs.into_iter().collect();
       let mut rng = rand::rng();
       song_vec.shuffle(&mut rng);
-      song_vec
-        .into_iter()
-        .for_each(|song| self.played_songs.push_back(song.clone()));
-    } else {
-      songs
-        .into_iter()
-        .for_each(|song| self.played_songs.push_back(song.clone()));
-    };
 
+      self.populate_songs_shuffled(song_vec.into_iter(), current_song);
+    } else {
+      self.populate_songs_shuffled(songs, current_song);
+    };
+  }
+
+  pub fn set_playlist(&mut self, playlist: Arc<Mutex<Playlist>>) {
+    let clear_song = self.clear();
+
+    let mut lock = playlist.lock();
+    let songs = lock.as_mut().unwrap().songs();
+    self.populate_songs(songs, clear_song);
     drop(lock);
+
     self.queue_playlist = playlist.into();
   }
 
@@ -119,4 +141,10 @@ impl SongQueue {
   pub fn set_repeat_mode(&mut self, repeat_mode: RepeatMode) {
     self.repeat_mode = repeat_mode;
   }
+
+  pub fn currently_playing(&self) -> Option<Arc<Mutex<Song>>> {
+    self.songs.front().cloned()
+  }
 }
+
+pub static SONG_QUEUE: LazyLock<Mutex<SongQueue>> = LazyLock::new(|| Mutex::new(SongQueue::new()));

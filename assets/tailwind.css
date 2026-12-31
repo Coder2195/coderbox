@@ -219,8 +219,14 @@
   .my-4 {
     margin-block: calc(var(--spacing) * 4);
   }
+  .my-8 {
+    margin-block: calc(var(--spacing) * 8);
+  }
   .-mt-4 {
     margin-top: calc(var(--spacing) * -4);
+  }
+  .mr-2 {
+    margin-right: calc(var(--spacing) * 2);
   }
   .-mb-6 {
     margin-bottom: calc(var(--spacing) * -6);
@@ -434,6 +440,13 @@
     border-style: var(--tw-border-style);
     border-width: 2px;
     background-color: var(--color-black);
+  }
+  input:not([type="range"]) {
+    border-radius: var(--radius-lg);
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+    padding: calc(var(--spacing) * 1);
+    padding-inline: calc(var(--spacing) * 2);
   }
   main {
     position: relative;

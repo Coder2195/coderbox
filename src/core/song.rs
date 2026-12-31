@@ -3,14 +3,18 @@ use std::{
   sync::{Arc, Mutex},
 };
 
+use serde::{Deserialize, Serialize};
+
 use crate::core::playlist::Playlist;
 
+#[derive(Serialize, Deserialize)]
 pub struct Song {
   id: i32,
   name: Arc<str>,
   author: Arc<str>,
-  lyrics: Option<Arc<str>>,
+  #[serde(skip)]
   playlists: HashMap<i32, Arc<Mutex<Playlist>>>,
+  lyrics_id: u32,
 }
 
 impl Song {
@@ -41,5 +45,9 @@ impl Song {
 
   pub fn link(playlist: Arc<Mutex<Playlist>>, song: Arc<Mutex<Song>>) {
     Playlist::link(playlist, song)
+  }
+
+  pub fn lyrics_id(&self) -> u32 {
+    self.lyrics_id
   }
 }

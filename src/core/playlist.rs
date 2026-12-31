@@ -1,18 +1,25 @@
 use std::sync::{Arc, Mutex};
 
 use indexmap::{IndexMap, map::Values};
+use serde::{Deserialize, Serialize};
 
 use crate::core::song::Song;
 
+#[derive(Serialize, Deserialize)]
 pub struct Playlist {
   id: i32,
-  title: Arc<String>,
+  name: Arc<str>,
+  #[serde(skip)]
   songs: IndexMap<i32, Arc<Mutex<Song>>>,
 }
 
 impl Playlist {
   pub fn id(&self) -> i32 {
     self.id
+  }
+
+  pub fn name(&self) -> Arc<str> {
+    self.name.clone()
   }
 
   pub fn add_song(&mut self, song: Arc<Mutex<Song>>) {

@@ -14,6 +14,15 @@ pub enum LoadingResult<T, E> {
   Err(E),
 }
 
+impl<T, E> LoadingResult<T, E> {
+  pub fn loading(&self) -> bool {
+    match self {
+      LoadingResult::Loading => true,
+      _ => false,
+    }
+  }
+}
+
 impl<T, E> From<Result<T, E>> for LoadingResult<T, E> {
   fn from(value: Result<T, E>) -> Self {
     match value {
