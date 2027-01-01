@@ -18,6 +18,16 @@ pub enum RepeatMode {
   RepeatQueue,
 }
 
+impl RepeatMode {
+  pub fn cycle(&self) -> RepeatMode {
+    match self {
+      NoRepeat => RepeatMode::RepeatOne,
+      RepeatMode::RepeatOne => RepeatQueue,
+      RepeatQueue => NoRepeat,
+    }
+  }
+}
+
 pub struct SongQueue {
   // queue for songs, front play first
   songs: LinkedList<Arc<Mutex<Song>>>,

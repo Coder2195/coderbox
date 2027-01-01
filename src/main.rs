@@ -50,9 +50,8 @@ const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 fn setup() {
   load_sample();
   let connection = Connection::open(DATABASE_PATH.as_path()).unwrap();
-  setup_database(connection)
-    .map(|connection| load_entries(connection).unwrap())
-    .unwrap();
+  setup_database(&connection).unwrap();
+  load_entries(&connection).unwrap();
 }
 
 #[derive(Debug, Clone)]

@@ -1,4 +1,7 @@
-use std::sync::{Arc, Mutex};
+use std::{
+  collections::HashMap,
+  sync::{Arc, LazyLock, Mutex},
+};
 
 use indexmap::{IndexMap, map::Values};
 use serde::{Deserialize, Serialize};
@@ -14,6 +17,13 @@ pub struct Playlist {
 }
 
 impl Playlist {
+  pub fn new(id: i32, name: Arc<str>) -> Self {
+    Self {
+      id,
+      name,
+      songs: IndexMap::new(),
+    }
+  }
   pub fn id(&self) -> i32 {
     self.id
   }
@@ -36,3 +46,6 @@ impl Playlist {
     self.songs.values()
   }
 }
+
+pub static PLAYLISTS: LazyLock<Mutex<HashMap<i32, Arc<Mutex<Playlist>>>>> =
+  LazyLock::new(|| Mutex::new(HashMap::new()));
