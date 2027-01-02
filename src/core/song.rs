@@ -12,16 +12,18 @@ pub struct Song {
   id: i32,
   name: Arc<str>,
   author: Arc<str>,
+  youtube_id: Arc<str>,
   #[serde(skip)]
   playlists: HashMap<i32, Arc<Mutex<Playlist>>>,
 }
 
 impl Song {
-  pub fn new(id: i32, name: Arc<str>, author: Arc<str>) -> Self {
+  pub fn new(id: i32, name: Arc<str>, author: Arc<str>, youtube_id: Arc<str>) -> Self {
     Song {
       id,
       name,
       author,
+      youtube_id,
       playlists: HashMap::new(),
     }
   }

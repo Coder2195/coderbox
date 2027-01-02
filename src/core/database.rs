@@ -14,9 +14,10 @@ pub fn setup_database(connection: &Connection) -> Result<(), Box<dyn Error>> {
   connection.execute_batch(
     r#"
     CREATE TABLE IF NOT EXISTS songs (
-      id      INTEGER PRIMARY KEY AUTOINCREMENT,
-      name    VARCHAR(255) NOT NULL,
-      author  VARCHAR(400) NOT NULL
+      id          INTEGER PRIMARY KEY AUTOINCREMENT,
+      name        VARCHAR(255) NOT NULL,
+      author      VARCHAR(400) NOT NULL,
+      youtube_id  VARCHAR(20) UNIQUE NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS playlists (
@@ -27,7 +28,7 @@ pub fn setup_database(connection: &Connection) -> Result<(), Box<dyn Error>> {
     CREATE TABLE IF NOT EXISTS playlist_song_links (
       playlist_id     INTEGER NOT NULL REFERENCES playlists(id) ON UPDATE CASCADE ON DELETE CASCADE,
       song_id         INTEGER NOT NULL REFERENCES songs(id) ON UPDATE CASCADE ON DELETE CASCADE, 
-      playlist_order  INTEGER NOT NULL
+      playlist_order  INTEGER NOT NULL,
       PRIMARY KEY(playlist_id, song_id)
     );
     "#,
@@ -37,10 +38,15 @@ pub fn setup_database(connection: &Connection) -> Result<(), Box<dyn Error>> {
 }
 
 pub fn load_entries(connection: &Connection) -> Result<(), Box<dyn Error>> {
-  let mut stmt = connection.prepare("SELECT id, name, author FROM songs;")?;
+  let mut stmt = connection.prepare("SELECT id, name, author, youtube_id FROM songs;")?;
 
   let songs = stmt.query_map([], |row| {
-    Ok(Song::new(row.get(0)?, row.get(1)?, row.get(2)?))
+    Ok(Song::new(
+      row.get(0)?,
+      row.get(1)?,
+      row.get(2)?,
+      row.get(3)?,
+    ))
   })?;
 
   let mut songs_lock = SONGS.lock().unwrap();
